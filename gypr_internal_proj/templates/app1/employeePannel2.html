@@ -1,0 +1,139 @@
+{% load custom_tags %}
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'css/adminPanenl.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/employeePannel.css' %}">
+    <link rel="stylesheet" href="{% static 'css/employeePannel2.css' %}">
+    
+    <title>Employee-GYPR</title>
+</head>
+<body>
+    <div class="adminhero">
+        <div class="adminnavbar">
+            <div class="rightnav">
+                <span class="profileImg">
+                    <a href="{% url 'upload_profile' %}"><img src="{{username|get_profile_img}}" alt="profile"></a>
+                    <span>{{username}}</span>
+                </span>
+                
+                <div >
+                  <!-- <a href="/app/profile/?profile_tab={{True}}/">Profile</a> -->
+                  <a href="{% url 'mark_attendence' %}">Mark's Today Attendance</a>
+                  <a href="{% url 'get_calander' id %}">View Attendance</a>
+                  <a href="/app/profile/">Profile Data</a>
+                  <a href="/app/emp_all_tasks/">Tasks</a>
+                  <a href="/app/assign_task/">AssignTo</a>
+                  <a href="/app/leave_request/">Apply Leave</a>
+                  <a href="/app/complaint_box/">Complaint</a>
+                  <a href="/app/slip_page/">Salary Slip</a>
+                  <a href="/app/logout/">Logout</a>
+                </div>
+                  
+            </div>
+        </div>
+
+        <div class="dataPart">
+            <div class="data_navigate">
+                <i onclick="humberList()" class="bi bi-list"></i>
+            </div>
+            {% if view_complant %}
+                <div class="complaint">
+                    <h3>Complaint Id {{view_complant.id}} , Status {{view_complant.status}}</h3>
+                    <h6>Name</h6>
+                    <p>{{view_complant.user}}</p>
+                    <h6>Complaint Date</h6>
+                    <p>{{view_complant.date}}</p>
+                    <h6>Description</h6>
+                    <p>{{view_complant.description}}</p>
+                    <h6>Feedback</h6>
+                    <p>{{view_complant.feedback}}</p>
+                </div>
+            {% endif %}
+            {% if complaint_form %}
+                <div class="leaveform complaint_form">
+                    {% for message in messages %}
+                    <div class="alert alert-success" role="alert">
+                        {{message}}
+                    </div>
+                    {% endfor %}
+                    <form action="{% url 'create_compaint' %}" method="POST">
+                        {% csrf_token %}
+                    <table>
+                        <tr><th>Complaints Box</th></tr>
+                        <tr><td>{{complaint_form.description.label}}</td></tr>
+                        <tr><td>{{complaint_form.description}}</td></tr>
+                        <tr><td><input type="submit" class="btn btn-info" value="Submit"></td></tr>
+                    </table>
+                    </form>
+                    
+                </div>
+            {% endif %}
+
+            {% if leave %}
+                <h4 style="text-align: center;margin-top: 30px;">Leave Records</h4>
+                <div style="padding: 20px;">
+                    <a href="{% url 'create_leave' %}"><img src="{% static 'images/addicon.png' %}" alt="" height="40px"></a>
+                </div>
+            {% endif %}
+            {% if leaveView %}
+                <div style="width:50%;padding: 20px;" >
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th scope="col">Leave Id</th>
+                            <th scope="col">Request Date</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Days</th>
+                            <th scope="col">Delete</th>
+                            <th scope="col">Detail</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for record in leaveView %}
+                            <tr>
+                                <th scope="row" >{{record.id}}</th>
+                                <td>{{record.request_date}}</td>
+                                <td>{{record.status}}</td>
+                                <td>{{record.ndays}}</td>
+                                <td><a style="margin-left: 18px;color:red;" href="/app/create_leave/?delete={{record.id}}"><i class="bi bi-trash"></i></a></td>
+                                <td><a href="{% url 'leave_track' record.id %}"><i style="margin-left: 15px;" class="bi bi-chevron-right"></i></a></td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>   
+                </div>
+            {% endif %}
+
+            {% if leave_data %}
+            <div class="complaint">
+                <h3>Leave Id {{leave_data.id}} , Status {{leave_data.status}}</h3>
+                <h6>Name</h6>
+                <p>{{leave_data.user}}</p>
+                <h6>Leave Request Date</h6>
+                <p>{{leave_data.request_date}}</p>
+                <h6>From & To</h6>
+                <p>{{leave_data.start_date}} to {{leave_data.end_date}}</p>
+                <h6>Total Days</h6>
+                <p>{{leave_data.ndays}}</p>
+                <h6>Description</h6>
+                <p>{{leave_data.description}}</p>
+                <h6>Feedback</h6>
+                <p>{{leave_data.feedback}}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <script src="{% static 'js/admin.js' %}"></script>
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+.complaint{
+    width: 60%;
+    padding: 30px;
+}
+.complaint h3{
+    color: red;
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+.complaint p{
+    overflow-wrap: anywhere;
+}

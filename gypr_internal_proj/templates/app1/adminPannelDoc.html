@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/adminPanenl.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admindoc.css' %}">
+    <link rel="stylesheet" href="{% static 'css/revisedAdmin.css' %}">
+    <title>Admin-GYPR</title>
+</head>
+<body >
+    <div class="adminhero">
+        <div class="adminnavbar1" style="width: 100%;">
+            <a href="/app/get_employee/" style="font-size: 40px;"><i class="bi bi-house-gear-fill"></i></a>
+            <span>GET YOUR PROJECT READY PRIVATE LIMITED</span>
+            <div class="rightnav1">
+                <span class="profileImg1">
+                    <img src="{% static 'images/profile.jpg' %}" alt="profile">
+                </span>
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    {% if username %}
+                    {{username}}
+                    {% else %}
+                    Admin
+                    {% endif %}
+                    </button>
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                        <a class="dropdown-item" href="{% url 'passchange' %}">Change My Password</a>
+                        <a class="dropdown-item" href="{% url 'empPasswordChange' %}">Change Employee Password</a>
+                      <a class="dropdown-item" href="{% url 'downloadsheet' %}">Download Monthly Sheet</a>
+                      <a class="dropdown-item" href="/app/logout/">Logout</a>
+                      
+                    </div>
+                  </div>
+            </div>
+        </div>
+       {%if docform %}
+        {% if docform.errors %}
+        <div class="alert alert-danger" role="alert">
+            {{docform.errors}}
+        </div>
+        {% endif %}
+        
+        <div class="docdiv">
+            <h4 style="color:white;">Documents For {{user}}</h4>
+            <form action="{% url 'doc_upload' %}" method="POST" novalidate enctype="multipart/form-data">
+                {% csrf_token %}
+                {% for doc in docform %}
+
+                    {% if doc.label not in 'User' %}
+                    <div class="onefile">
+                        <h4 style="color:white;">{{doc.label}}</h4>
+                        {{doc}}
+                        
+                    </div>
+                    {% endif %}
+               
+                {% endfor %}
+                <input type="hidden" name="id" value="{{id}}">
+                <input type="submit" class="btn btn-success submt" value="Upload All">
+            </form>
+        </div>
+       {% endif %}
+        
+       {% if atten_op %}
+
+        <div class="docdiv doccal">
+            <div class="cal_details">
+                <h4>Emp Name : {{emp.first_name}} {{emp.last_name}}</h4>
+                <p>Mobile : {{emp.mobile}}</p>
+            </div>
+            <div class="calander">
+                <div class="cal-row" style="justify-content: space-between;">
+                    <b><a href="{% url 'backward_calander' id %}">Prev</a></b>
+                    <b>{{year}} {{month}}</b>
+                    <b><a href="{% url 'forward_calander' id %}">Next</a></b>
+                </div>
+                <div class="cal-row">
+                    <span>Sun</span>
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+                </div>
+                <div class="cal-row-day">
+                    {% for day,color in atten_op %}
+                    <span class={{color}}>{{day}}</span>
+                    {% endfor %}
+                </div>
+                <div class="notations">
+                    <div>
+                        <span class="green"></span>
+                        <p>Present</p>
+                    </div>
+                    <div>
+                        <span class="red"></span>
+                        <p>Absent</p>
+                    </div>
+                    <div>
+                        <span class="orange"></span>
+                        <p>Leave</p>
+                    </div>
+                    <div>
+                        <span class="grey"></span>
+                        <p>Half</p>
+                    </div>
+                    <div>
+                        <span class="blue"></span>
+                        <p>W/o</p>
+                    </div>
+                    <div>
+                        <span class="blue"></span>
+                        <p>Holiday</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+       
+       {% endif %}
+    </div>
+    <script src="{% static 'js/admin.js' %}"></script>
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+</body>
+</html>

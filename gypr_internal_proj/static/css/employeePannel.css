@@ -1,0 +1,185 @@
+.adminnavbar{
+    height: 100vh;
+    background-color: #0F172A;
+    color: white;
+    width: 240px;
+    text-align: center;
+    padding-top: 10px;
+}
+.adminhero{
+    display: flex;
+    width:100%;
+    /* flex-direction: column; */
+    /* height: 100vh; */
+    /* background-color: #28283c; */
+}
+.leaveform{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+}
+.leaveform form{
+    width: 50%;
+    padding: 30px;
+    border-radius: 10px;
+}
+.leaveform table {
+    width: 100%;
+    margin: auto;
+}
+.leaveform input,#id_description{
+    width: 98%;
+    height: 40px;
+    padding-left: 10px;
+    border: none;
+    margin-bottom: 15px;
+}
+#id_description{
+    height: 272px;
+    padding: 10px;
+}
+.complaint_form input[type=submit]{
+    width: 100px;
+}
+.complaint_form form{
+    width: 70%;
+    height: 400px;
+}
+.all_task{
+    margin-left: 30px;
+    margin-top: 20px;
+    font-size: 20px;
+    color: navy;
+    font-weight: bolder;
+}
+#taskform input{
+    width: 230px;
+    margin-bottom: 10px;
+}
+.emp_option{
+    /* border-right: 2px solid navy; */
+    /* width: 300px; */
+}
+.profile_div{
+    margin-left: 30px;
+    margin-top: 10px;
+    display: flex;
+}
+.profile_div button{
+    margin: 7px;
+}
+.profile_table{
+    width: 60vw;
+    color: green;
+    font-weight: bolder;
+    margin-left: 20px;
+}
+.profile_table td{
+    padding-left: 20px;
+}
+.profile_head{
+    background-color: navy;
+    color: white;
+    text-align: center;
+    height: 30px;
+    /* margin-bottom: 10px; */
+}
+.task_form{
+    /* padding-top: 50px; */
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa   ;
+}
+.task_container input[type=submit]{
+    margin-bottom: 10px;
+
+}
+.task_form form{
+    width: 800px;
+}
+.notice_cards{
+    margin-top: 40px;
+    display: flex;
+    width: 80%;
+    justify-content: space-between;
+    margin-left: 40px;
+    flex-wrap: wrap;
+}
+.notice1,.notice2,.notice3,.notice4{
+    background-color: white;
+    display: inline-flex;
+    width: 200px;
+    height: 200px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: green;
+    border: 1px solid green;
+    border-radius: 5px;
+    margin: 20px auto 0px auto;
+}
+.notice2{
+    color: blue;
+    border: 1px solid blue;
+}
+.notice4{
+    color: #9C27B0;
+    border: 1px solid #9C27B0;
+}
+.notice3{
+    color: orangered;
+    border: 1px solid orangered;
+}
+.task_form table{
+    width: 700px;
+    height: 700px;
+}
+.task_form input,.task_form textarea{
+    width: 80%;
+}
+.task_form input[type=submit]{
+    width: 100px;
+}
+.profileForm{
+    display: flex;
+    flex-direction: column;
+    padding: 34px;
+    border: 2px dotted black;
+    margin: auto;
+}
+.profileForm input[type=submit]{
+    width: 100px;
+    margin-top: 20px;
+}
+.dynamic_data{
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    /* align-items: center; */
+}
+.bigProfile img{
+    width: 74px;
+    border-radius: 50%;
+    margin: 0px 19px 12px 15px;
+}
+.bigProfile{
+    display: flex;
+    align-items: center;
+    color: black;
+    margin: 65px 0px 0px 20px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+.bigProfile div{
+    display: flex;
+    /* align-items: center; */
+    flex-direction: column;
+}
+#myPlot{
+    margin:50px 0px 30px 45px;
+}
+

@@ -1,0 +1,103 @@
+
+body{
+    /* background-color:#28283c; */
+}
+/* .adminhero{
+    flex-direction: column;
+} */
+.docdiv{
+    background-color:#28283c;
+    padding: 30px;
+}
+.docdiv form{
+    display: flex;
+    flex-wrap: wrap;
+}
+.onefile{
+    margin: 20px auto 20px auto;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    color: white;
+    border: 2px dotted orange;
+}
+
+.submt{
+    margin: 20px 100px 0px 100px;
+}
+.calander{
+    color: black;
+    padding: 10px;
+    background-color: white;
+    width: 320px;
+    height: 500px;
+    text-align: center;
+    margin: auto;
+}
+.cal-row,.cal-row-day{
+    display: flex;
+    padding: 10px;
+}
+.calander span{
+    display: inline-block;
+    width: 26px;
+    margin: 7px;
+}
+
+.cal-row-day{
+    padding:5px 10px 5px 10px;
+    flex-wrap: wrap;
+}
+.red{
+    background-color: red;
+    color: white;
+}
+.green{
+    background-color: green;
+    color: white;
+}
+.blue{
+    background-color: #007bff;
+    color: white;
+}
+.orange{
+    background-color: orange;
+    color: white;
+}
+.grey{
+    background-color: grey;
+    color: white;
+}
+.white{
+    background-color: white;
+    color: black;
+}
+.notations span{
+    width: 15px;
+    height: 15px;
+    margin: 5px;
+    
+}
+.notations div{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 6px;
+}
+.notations p{
+    margin-bottom: 0px;
+}
+.notations{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 70px;  
+}
+.cal_details{
+    color: white;
+}
+.doccal{
+    display: flex;
+}
+
+

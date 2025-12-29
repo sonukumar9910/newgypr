@@ -1,0 +1,240 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'css/adminPanenl.css' %}">
+    <link rel="stylesheet" href="{% static 'css/revisedAdmin.css' %}">
+    <title>Update</title>
+
+    <style>
+        .empall_update_form{
+            position: absolute;
+            left: 280px;
+            top: 18%;
+        }
+    </style>
+</head>
+<body>
+    <div class="adminhero">
+        <div class="taskmenu">
+            <br><span class="adminText">Admin</span>
+            <br><br><br><br>
+            <!-- <a href="/app/attendence_fill"> &#8594;&nbsp;Attendence</a> -->
+            <a href="/app/attendence_fill/" id="btn10" onclick="selected(this)"> <img width="27" src="{% static 'images/attendance.png' %}" alt=""> Attendance</a>
+            <!-- <a href="/app/leave_request" >&#8594;&nbsp;Leave Requests</a> -->
+            <a href="/app/leave_request/" id="btn9" onclick="selected(this)"><img width="25px" src="{% static 'images/leave.png' %}" alt="">&nbsp;Leave Requests</a>
+            <!-- <a href="/app/assets">&#8594;&nbsp;Assets</a> -->
+            <a href="/app/assets/" id="btn8" onclick="selected(this)"><img width="25px" src="{% static 'images/laptop-screen.png' %}" alt="">&nbsp;Assessts</a>
+
+            <!-- <a href="/app/slip_page">&#8594;&nbsp;Generate Salary Slip</a> -->
+
+            <a href="/app/slip_page/" id="btn7" onclick="selected(this)"><img width="25px" src="{% static 'images/wallet.png' %}" alt="">&nbsp;Generate Salary Slip</a>
+
+            <!-- <a href="/app/all_task_data">&#8594;&nbsp;Employees Task</a> -->
+
+            <a href="/app/all_task_data/" id="btn6" onclick="selected(this)"><img width="25px" src="{% static 'images/to-do-list.png' %}" alt="">&nbsp;Employees Task</a>
+            <!-- <a href="/app/expense">&#8594;&nbsp;Expenses</a> -->
+            <a href="/app/expense/" id="btn5" onclick="selected(this)"><img width="25px" src="{% static 'images/poor.png' %}" alt="">&nbsp;Expenses</a>
+            <!-- <a href="/app/complaint_box">&#8594;&nbsp;Complents</a> -->
+            <a href="/app/complaint_box/" id="btn4" onclick="selected(this)"><img width="25px" src="{% static 'images/businessman.png' %}" alt="">&nbsp;Complaints</a>
+            <!-- <a href="/app/create_employee" >&#8594;&nbsp;Register Employees</a> -->
+            <a href="/app/create_employee/" id="btn3" onclick="selected(this)"><img width="20px" src="{% static 'images/registration.png' %}" alt="">&nbsp;Register Employees</a>
+            <a href="/app/get_employee/" id="btn1" onclick="selected(this)"><img width="23px" src="{% static 'images/report.png' %}" alt="">&nbsp;Employees List</a>
+            <a href="{% url 'get_ex_employe' %}" id="btn11" onclick="selected(this)"><img width="23px" src="{% static 'images/report.png' %}" alt="">&nbsp;Ex Employees</a>
+            
+        </div>
+        <div class="adminnavbar1">
+            <span>GET YOUR PROJECT READY PRIVATE LIMITED</span>
+            <div class="rightnav1">
+                <span class="profileImg1">
+                    <img src="{% static 'images/profile.jpg' %}" alt="profile">
+                </span>
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    {% if username %}
+                    {{username}}
+                    {% else %}
+                    Admin
+                    {% endif %}
+                    </button>
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                        <a class="dropdown-item" href="{% url 'passchange' %}">Change My Password</a>
+                        <a class="dropdown-item" href="{% url 'empPasswordChange' %}">Change Employee Password</a>
+                      <a class="dropdown-item" href="{% url 'downloadsheet' %}">Download Monthly Sheet</a>
+                      <a class="dropdown-item" href="/app/logout/">Logout</a>
+                      
+                    </div>
+                  </div>
+            </div>
+        </div>
+        
+        {% if empall_update_form %}
+        <div class="empall_update_form">
+          {% for message in messages %}
+                <div class="alert alert-success" role="alert">
+                  {{message}}
+                </div>
+          {% endfor %}
+            <form action="{% url 'emp_update_api' %}" method="post">
+              {% csrf_token %}
+                <table class="table table-borderless">
+                    <tbody>
+                        <tr>
+                            <td>First Name</td>
+                            <td>{{empall_update_form.first_name}}</td>
+                            <td>Last Name</td>
+                            <td>{{empall_update_form.last_name}}</td>
+                        </tr>
+                      <tr>
+                        <td>Gender</td>
+                        <td>{{empall_update_form.gender}}</td>
+                        <td>DOB</td>
+                        <td>{{empall_update_form.dob}}</td>
+                      </tr>
+                      <tr>
+                        <td>Mobile</td>
+                        <td>{{empall_update_form.mobile}}</td>
+                        <td>Email</td>
+                        <td>{{empall_update_form.email}}</td>
+                      </tr>
+                      
+                      <tr>
+                        <td>Joining date</td>
+                        <td>{{empall_update_form.joining_date}}</td>
+                      </tr>
+                      <tr>
+                        <td>Total Salary</td>
+                        <td>{{empall_update_form.total_salary}}</td>
+                        <td>Department</td>
+                        <td>{{empall_update_form.department}}</td>
+                      </tr>
+                      <tr>
+                        <td>Emp Type</td>
+                        <td>{{empall_update_form.emp_type}}</td>
+                        <td>Bank Name</td>
+                        <td>{{empall_update_form.bank_name}}</td>
+                      </tr>
+                      <tr>
+                        <td>Bank AC</td>
+                        <td>{{empall_update_form.bankac}}</td>
+                        <td>Pf No</td>
+                        <td>{{empall_update_form.pfno}}</td>
+                      </tr>
+                      <tr>
+                        <td>Pf Amount</td>
+                        <td>{{empall_update_form.pf_amount}}</td>
+                        <td>Esi Amount</td>
+                        <td>{{empall_update_form.esi_amount}}</td>
+                      </tr>
+                      <tr>
+                        <td>Medical</td>
+                        <td>{{empall_update_form.medical}}</td>
+                        <td>Advance</td>
+                        <td>{{empall_update_form.advance}}</td>
+                      </tr>
+                      <tr>
+                        <td>Address</td>
+                        <td>{{empall_update_form.address}}</td>
+                        <td>Desgination</td>
+                        <td>{{empall_update_form.desgination}}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <input type="hidden" name="empid" value="{{emp_id}}">
+                  <input type="submit" class="btn btn-success" value="Update">
+                  <a style="margin-left:60%;" href="/app/delete_emp/?id={{emp_id}}" class="btn btn-danger">Delete</a>
+            </form>
+        </div>
+        {% endif %}
+          
+        {% if leave_data_form %}
+          <div class="task_form">
+              <form action="/app/leave_request/" method="post" novalidate>
+                  {% csrf_token %}
+                  <table>
+                      <span><h4 style="color: navy;">Leave Request By {{leave_data.user}}</h4></span>
+                      {% for messeg in messages %}
+                      <div class="alert alert-success" role="alert">
+                          {{messeg}}
+                      </div>
+                      {% endfor %}
+                      <tr>
+                          <th>Request Date</th>
+                          <td>{{leave_data.request_date}}</td>
+                      </tr>
+                      <tr>
+                          <th>From & To</th>
+                          <td>{{leave_data.start_date}} to {{leave_data.end_date}}</td>
+                      </tr>
+                      <tr>
+                          <th>Total Days</th>
+                          <td >{{leave_data.ndays}}</td>
+                      </tr>
+                      <tr>
+                          <th><p>Description</p></th>
+                          <td id="description"><p>{{leave_data.description}}</p></td>
+                      </tr>
+                      <tr>
+                        <th>Status</th>
+                        <td>{{leave_data_form.status}}</td>
+                    </tr>
+                    <tr>
+                      <th>Feedback</th>
+                      <td>{{leave_data_form.feedback}}</td>
+                    </tr>
+                      <tr>
+                          <input type="hidden" name="user_id" value="{{leave_data.id}}">
+                          <td colspan="2"><input type="submit" class="btn btn-info" value="Update"></td>
+                      </tr>
+                  </table>
+              </form>
+          </div>
+        {% endif %}
+
+        {% if exemp %}
+        <div class="task_form" style="left:215px;">
+          <table class="table table-hover" >
+            <thead>
+              <tr>
+                <th scope="col">Username</th>
+                <th scope="col">Name</th>
+                <th scope="col">Gender</th>
+                <th scope="col">Dob</th>
+                <th scope="col">Mobile</th>
+                <th scope="col">Email</th>
+                <th scope="col">Address</th>
+                <th scope="col">Desgination</th>
+                <th scope="col">Join</th>
+                <th scope="col">Resign</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for record in ex_employee %}
+                <tr>
+                  <th scope="row">{{record.username}}</th>
+                  <td>{{record.first_name}} {{record.last_name}}</td>
+                  <td>{{record.gender}}</td>
+                  <td>{{record.dob}}</td>
+                  <td>{{record.mobile}}</td>
+                  <td>{{record.email}}</td>
+                  <td>{{record.address}}</td>
+                  <td>{{record.desgination}}</td>
+                  <td>{{record.joining_date}}</td>
+                  <td>{{record.resign_date}}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+    </div>
+    <script src="{% static 'js/admin.js' %}"></script>
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+</body>
+</html>

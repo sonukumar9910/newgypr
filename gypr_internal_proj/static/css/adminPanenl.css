@@ -1,0 +1,226 @@
+
+body{
+    /* background-color: #E6E6FA; */
+    background-color:#28283c;
+}
+
+*{
+ padding:0px;
+ margin: 0px;   
+}
+.adminhero{
+    display: flex;
+    background-color: #E6E6FA;
+}
+.taskmenu{
+    width: 250px;
+    height: 800px;
+    background-color: #0F172A;
+}
+.adminText{
+    font-size: 20px;
+    font-weight: bolder;
+    color: rgb(234 235 231);
+    margin-left: 15%;
+}
+.taskmenu a{
+ display: block;
+ text-decoration: none;
+ color: white;
+ font-size: 18px;
+ padding: 8px 0px 8px 5px ;
+}
+.rightnav div{
+    border-top: 1px solid gray;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-top: 30px;
+    height: 65vh;
+    overflow-y: auto;
+}
+.rightnav div::-webkit-scrollbar {
+    display: none;
+  }
+.rightnav div a{
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    color: white;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 3px;
+}
+.rightnav div a:hover{
+    background-color: #2C3344;
+}
+.profileImg{
+    display: inline-flex;
+    flex-direction: column;
+}
+.profileImg img{
+    margin: 30px 0px 10px 0px;
+    width: 92px;
+    border-radius: 50%;
+}
+.rightnav{
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.adminnavbar{
+    height: 100px;
+    width: 100%;
+    background-color: white;
+}
+.adminnavbar span{
+    margin-top: 10px;
+    font-size: 16px;
+    color: white;
+
+}
+.usercreate{
+    width: 340px;
+    position: absolute;
+    left: 40%;
+    top: 25%;
+    
+}
+.usercreate form{
+    background-color: white;
+    width: 100%;
+    padding-left: 10%;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    border-radius: 10px;
+}
+.usercreate table{
+    
+    width: 100%;
+}
+.usercreate table input{
+    width: 90%;
+    margin-bottom: 20px;
+    outline: none;
+    padding-left: 7px;
+}
+.credential{
+    display: inline-block;
+    padding-bottom: 14px;
+    font-weight: bolder;
+    font-size: 20px;
+}
+.errorlist{
+    list-style: none;
+    color: red;
+    text-align: center;
+    text-transform:capitalize;
+}
+.servermsg{
+    color: green;
+    text-align: center;
+    font-weight: bold;
+    text-transform:capitalize;
+}
+.dataPart{
+    width: 83%;
+    height: 100vh;
+    overflow-y: auto;
+}
+.emp_register_form{
+    /* width: 340px; */
+    display: flex;
+    position: absolute;
+    left: 42%;
+    top: 25%;
+}
+.data_navigate{
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-bottom: 3px solid #716b6b2e;   
+    height: 60px;
+    width: 100%;
+}
+.data_navigate i{
+    font-size: 21px;
+    margin: 20px;
+}
+.emp_register_form input{
+    margin-top: 10px;
+    width: 90%;
+    outline: none;
+    padding-left: 8px;
+}
+.emp_data1{
+
+    margin: 20px;
+    /* position: absolute;
+    left: 220px;
+    top: 18%; */
+    /* color: navy */
+    /* background-color: white; */
+}
+
+.attendence,.complaint_sec{
+    position: absolute;
+    left: 250px;
+    top: 20%;
+}
+.complaint_sec{
+    /* width: 100%; */
+    display: flex;
+    flex-wrap: wrap;
+    /* background-color: aqua; */
+}
+.emp_cmlt{
+    width: 260px;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-bottom: 10px;
+    padding-right: 10px;
+    background-color: white;
+    margin-right: 20px;
+    word-break: break-all;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+.filterform{
+    display: inline;
+}
+.gsl{
+    outline: none;
+    background-color: navy;
+    color: white;
+    border: none;
+}
+.gst:hover{
+    outline: none;
+}
+.gsl option{
+    border: 0px solid navy;
+}
+.task_form{
+    
+}
+.task_form table tr td{
+    padding: 10px;
+}
+#description p{
+    overflow-wrap:anywhere;
+}
+.notask{
+    /* width: 100vw; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+    color: black;
+    font-family: cursive;
+    /* background-color: #28283c; */
+}
+
+

@@ -1,0 +1,37 @@
+.profileImg1 img{
+    width: 80px;
+    border-radius: 50%;
+    margin-right: 12px;
+}
+.adminnavbar1{
+    height: 120px;
+    width: 85%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #FFFFFF;
+}
+.rightnav1{
+    display: flex;
+    align-items: center;
+}
+.adminnavbar1>span{
+ font-size: 20px;
+ font-weight: bold;
+ font-family: cursive;
+ color: orangered;
+}
+.task_form,.emp_data1{
+    position: absolute;
+    left: 290px;
+    top: 25%;
+} 
+.emp_data1{
+    left:224px;
+    top: 18%;
+}
+.doccal{
+    position: absolute;
+    top: 121px;
+    width: 100%;
+}  

@@ -1,0 +1,573 @@
+{% load custom_tags %}
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/admindoc.css' %}">
+    <link rel="stylesheet" href="{% static 'css/adminPanenl.css' %}">
+    <link rel="stylesheet" href="{% static 'css/employeePannel.css' %}">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <title>Employee-GYPR</title>
+</head>
+<body>
+    <div class="adminhero">
+        <div class="adminnavbar">
+            <div class="rightnav">
+                <span class="profileImg">
+                    <a href="{% url 'upload_profile' %}"><img src="{{username|get_profile_img}}" alt="profile"></a>
+                    <span>{{username}}</span>
+                </span>
+                
+                <div >
+                  <!-- <a href="/app/profile/?profile_tab={{True}}/">Profile</a> -->
+                  <a href="{% url 'mark_attendence' %}">Mark's Today Attendance</a>
+                  <a href="{% url 'get_calander' id %}">View Attendance</a>
+                  <a href="/app/profile/">Profile Data</a>
+                  <a href="/app/emp_all_tasks/">Tasks</a>
+                  <a href="/app/assign_task/">AssignTo</a>
+                  <a href="/app/leave_request/">Apply Leave</a>
+                  <a href="/app/complaint_box/">Complaint</a>
+                  <a href="/app/slip_page/">Salary Slip</a>
+                  <a href="/app/logout/">Logout</a>
+                </div>
+                  
+            </div>
+        </div>
+
+        <div class="dataPart">
+            <div class="data_navigate">
+                <i onclick="humberList()" class="bi bi-list"></i>
+            </div>
+            <div class="bigProfile">
+                <a href="{% url 'upload_profile' %}" ><img src="{{username|get_profile_img}}" alt="profile"></a>
+                <div>
+                    <h3>Welcome back , {{username}}!</h3>
+                    <p>Inspiration does exist, but it must find you working.</p>
+                </div>
+            </div>
+            {% if justLogin %}
+                <div class="notice_cards">
+                <div class="notice3">
+                    <h1>{{username|pending_task}}</h1>
+                    <b>Tasks Pending</b>
+                </div>
+                <div class="notice2">
+                    <h1>{{username|working_task}}</h1>
+                    <b>Tasks Working</b>
+                </div>
+                <div class="notice1">
+                    <h1>{{username|done_task}}</h1>
+                    <b>Tasks Done</b>
+                </div>
+                <div class="notice4">
+                    <h1>5+</h1>
+                    <b>Ratings</b>
+                </div>
+                </div>
+                <div id="myPlot" style="width:80%;"></div>
+                <script>
+                    // displaying charts
+                    const xArray = [50,60,70,80,90,100,110,120,130,140,150];
+                    const yArray = [7,8,8,9,9,9,10,11,14,14,15];
+                    // Define Data
+                    const data = [{
+                      x:xArray,
+                      y:yArray,
+                      mode:"markers"
+                    }];
+                    // Define Layout
+                    const layout = {
+                      xaxis: {range: [40, 160], title: "Performance"},
+                      yaxis: {range: [5, 16], title: "Day"},  
+                      title: "Performance"
+                    };
+                    // Display using Plotly
+                    Plotly.newPlot("myPlot", data, layout);
+                </script>
+                    
+            {% else %}
+                <div class="dynamic_data">
+
+            
+                {% if leave_form %}
+                <div class="leaveform">
+                    <form action="{% url 'create_leave' %}" method="post">
+                        {% csrf_token %}
+                        <table>
+                            <tr><h4 style="color:rgb(3, 113, 202)">Leave Application</h4></tr>
+                            <tr><th>{{leave_form.start_date.label}}</th></tr>
+                            <tr><td>{{leave_form.start_date}}</td></tr>
+                            <tr><th>{{leave_form.end_date.label}}</th></tr>
+                            <tr><td>{{leave_form.end_date}}</td></tr>
+                            <tr><th>Reporting Manager Email</th></tr>
+                            <tr><th><input type="email" required name="rep_man" placeholder="abc@gmail.com"></th></tr>
+
+                            <tr><th>{{leave_form.description.label}}</th></tr>
+                            <tr><td>{{leave_form.description}}</td></tr>
+                            <tr><td><input type="submit" class="btn btn-info" value="Submit"></td></tr>
+                        </table>
+                    </form>
+                </div>
+                {% endif %}
+                {% for l in leave_obj %}
+                <div>
+                    <div class="alert alert-success" role="alert">
+                        {{l.start_date}} to {{l.end_date}} : {{l.status}}
+                    </div>
+                </div>
+                {% endfor %}
+                
+                {% if complaintView %}
+                    <h4 style="text-align: center;">Complaints</h4>
+                    <div style="padding: 10px;">
+                        <a href="{% url 'create_compaint' %}"><img src="{% static 'images/addicon.png' %}" alt="" height="40px"></a>
+                    </div>
+                    <div style="width:50%;padding-left: 10px;">
+                        <table class="table">
+                            <thead>
+                            <tr>
+                                <th scope="col">Id</th>
+                                <th scope="col">Complaint Date</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Delete</th>
+                                <th scope="col">Detail</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for record in cmplanit_data %}
+                                <tr>
+                                    <th scope="row" >{{record.id}}</th>
+                                    <td>{{record.date}}</td>
+                                    <td>{{record.status}}</td>
+                                    <td><a style="margin-left: 18px;color:red;" href="/app/complaint_box/?delete={{record.id}}"><i class="bi bi-trash"></i></a></td>
+                                    <td><a href="{% url 'complaint_details'  record.id %}"><i style="margin-left: 15px;" class="bi bi-chevron-right"></i></a></td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>   
+                    </div>
+                
+                {% endif %}
+
+                <!-- displaying employee tasks -->
+                {% if isTask %}
+                    <div class="notask">
+                        <h1>You Have Not Assigned Any Task Yet. &#128512</h1>
+                    </div>
+                {% endif %}
+
+                {% if combine_Task %}
+                <!-- <div class="all_task">TASKS..</div><br/> -->
+                <div style="display: flex;margin: 20px;" class="task_container">
+                    <form action="{% url 'task_filter' %}" method="get">
+                        &nbsp;&nbsp;
+                        <input type="submit" value="By Deadline" class="btn btn-secondary"/>&nbsp;&nbsp;
+                        <input type="date" name="deadline" required/>
+                    </form>
+                    <form action="{% url 'task_filter' %}" method="get">
+                        &nbsp;&nbsp;
+                        <input type="submit" value="By AssignTo" class="btn btn-secondary"/>&nbsp;&nbsp;
+                        <input type="text" name="assignto" required/>
+                    </form>
+                    <form action="{% url 'task_filter' %}" method="get" >
+                        &nbsp;&nbsp;
+                        <input type="submit" value="By AssignBy" class="btn btn-secondary"/>&nbsp;&nbsp;
+                        <input type="text" name="assignBy" required/>
+                    </form>
+                    <form action="{% url 'task_filter' %}" method="get">
+                        &nbsp;&nbsp;
+                        <input type="submit" value="By Status" class="btn btn-secondary"/>&nbsp;&nbsp;
+                        <input type="text" name="status" required list="cars"/>
+                        <datalist id="cars">
+                            <option>Assigned</option>
+                            <option>Working</option>
+                            <option>Done</option>
+                            <option>Issue</option>
+                            <option>Remove</option>
+                        </datalist>
+                    </form>&nbsp;&nbsp;
+                    <a href="{% url 'download_task_data' %}">Download</a>
+                </div><br/>
+                <div class="emp_all_task" style="overflow-y: auto;height: 600px;">
+                    <table class="table">
+                        <thead class="thead-dark">
+                            <tr>
+                            <th scope="col">Assigned Date</th>
+                            <th scope="col">Deadline</th>
+                            <th scope="col">AssignBy</th>
+                            <th scope="col">Task</th>
+                            <th scope="col">AssignTo</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                            <th scope="col">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for task,form in combine_Task %}
+                            <tr>
+                                <th scope="row">{{task.date}}</th>
+                                <td>{{task.deadline}}</td>
+                                <td>{{task.assignBy}}</td>
+                                <td>{{task.task_name}}</td>
+                                <td>{{task.assignTo}}</td>
+                                <form action="/app/emp_all_tasks/" method="post">
+                                    {% csrf_token %}
+                                    <td>{{form.status}}</td>
+                                    <input type="hidden" name="id" value="{{task.id}}">
+                                    <td><input class="btn btn-info" type="submit" value="Update"></td>
+                                </form>
+                                <td><a href="/app/task_details/?task_id={{task.id}}">Click</a></td>
+                                
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% endif %}
+                <!-- task assigning form -->
+                {% if task_form %}
+                    <div class="task_form">
+                        <form action="/app/assign_task/" method="post" novalidate>
+                            {% csrf_token %}
+                            <table>
+                                <span><h4 style="color: navy;">Assign Task</h4></span>
+                                {% for messeg in messages %}
+                                <div class="alert alert-success" role="alert">
+                                    {{messeg}}
+                                </div>
+                                {% endfor %}
+                                <tr>
+                                    <th>Asign To(username)</th>
+                                    <td>{{task_form.assignTo}}</td>
+                                </tr>
+                                <tr>
+                                    <th>Task Name</th>
+                                    <td>{{task_form.task_name}}</td>
+                                </tr>
+                                <tr>
+                                    <th>Requirements</th>
+                                    <td>{{task_form.reuirements}}</td>
+                                </tr>
+                                <tr>
+                                    <th>Category</th>
+                                    <td>{{task_form.catagory}}</td>
+                                </tr>
+                                <tr>
+                                    <th>Status</th>
+                                    <td>{{task_form.status}}</td>
+                                </tr>
+                                <tr>
+                                    <th>Deadline</th>
+                                    <td>{{task_form.deadline}}</td>
+                                </tr>
+                                <tr>
+                                    <th>Credentials</th>
+                                    <td>{{task_form.credentials}}</td>
+                                </tr>
+                                <tr>
+                                    <th>Document Link</th>
+                                    <td>{{task_form.document_link}}</td>
+                                </tr>
+                                <tr>
+                                    <th>Solution Link</th>
+                                    <td>{{task_form.solution_link}}</td>
+                                </tr>
+                                <tr>
+                                    <th>Descriptions</th>
+                                    <td>{{task_form.descriptions}}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"><input type="submit" class="btn btn-info" value="Done"></td>
+                                    {% if task_id %}
+                                    <input type="hidden" name="task_id" value="{{task_id}}">
+                                    <td><a href="/app/all_task_data/?id={{task_id}}" class="btn btn-danger" >Delete</a></td>
+                                    {% endif %}
+                                </tr>
+                            </table>
+                        </form>
+                    </div>
+                {% endif %}
+                
+                {% if slip_page %}
+                <div class="emp_data1">
+                    <!-- <a href="#"><button type="button" class="btn btn-secondary">For All</button></a><br><br> -->
+                    <a href="/app/indslipform/"><button type="button" class="btn btn-secondary">Individual</button></a>
+                </div>
+                {% endif %}
+
+                {% if slipform %}
+                <div class="usercreate">
+                    <!-- printing form errors -->
+                    {% if form.errors %}
+                        {{form.errors}}
+                    {% endif %}
+                    <!-- printing success message -->
+                    {% for message in messages %}
+                        <span class="servermsg">{{message}}</span>
+                    {% endfor %}
+                    <form action="/app/indslipform/" target="_blank" method="post" >
+                        {% csrf_token %}
+                        <table>
+                            <span class="credential">Enter Folowings.</span>
+                            
+                            <tr><td>{{slipform.month.label}}</td></tr>
+                            <tr><td>{{slipform.month}}</td></tr>
+                            <tr><td><input class="btn btn-success" type="submit" value="Submit"></td></tr>
+                        </table>
+                    </form>
+                </div>
+                {% endif %}
+
+                <!-- sugeestuins for dev -->
+                {% if suggest_form %}
+                <div class="usercreate">
+                    
+                    <!-- printing success message -->
+                    {% for message in messages %}
+                        <span class="servermsg">{{message}}</span>
+                    {% endfor %}
+                    <form action="/app/sugeestions/" method="post" >
+                        {% csrf_token %}
+                        <table>
+                            <span class="credential">Suggestion</span>
+                            
+                            <tr><td>{{suggest_form.description.label}}</td></tr>
+                            <tr><td>{{suggest_form.description}}</td></tr>
+                            
+                            
+                            <tr><td><input class="btn btn-success" type="submit" value="Submit"></td></tr>
+                        </table>
+                    </form>
+                </div>
+                {% endif %}
+
+                <!-- displaying profile data -->
+                {% if profile or atten_op %}
+                <div class="profile_div">
+                    <div class="emp_option">
+                        <!-- <a href="{% url 'mark_attendence' %}"><button type="button" class="btn btn-light">Mark Today Attendance</button></a><br>
+                        <a href="{% url 'get_calander' id %}"><button type="button" class="btn btn-light">View Attendance</button></a><br>
+                        <a href="{% url 'upload_profile' %}"><button type="button" class="btn btn-light">Profile Image</button></a><br>
+                        <a href="/app/profile/"><button type="button" class="btn btn-light">Profile Data</button></a><br> -->
+                    </div>
+
+                    {% for message in messages %}
+                    <div class="alert alert-success"  style="width: 80%;margin-left: 20px;" role="alert">
+                        {{message}}
+                    </div>
+                    {% endfor %}
+                    
+                    {% if emp_data %}
+                        <table class="profile_table" style="margin-top: 8px;">
+                            <tr class="profile_head"><th>{{username}} Profile</th>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            </tr>
+                            <tr></tr>
+                            <tr>
+                                <td>Username</td>
+                                <td>{{emp_data.user}}</td>
+                                <td>Employee ID</td>
+                                <td>GYPR-{{emp_data.emp_id}}</td>
+                            </tr>
+                            <tr>
+                                <td>First Name</td>
+                                <td>{{emp_data.first_name}}</td>
+                                <td>Last Name</td>
+                                <td>{{emp_data.last_name}}</td>
+                            </tr>
+                            <tr>
+                                <td>Gender</td>
+                                <td>{{emp_data.gender}}</td>
+                                <td>Date Of Birth</td>
+                                <td>{{emp_data.dob}}</td>
+                            </tr>
+                            <tr>
+                                <td>Mobile</td>
+                                <td>{{emp_data.mobile}}</td>
+                                <td>Email</td>
+                                <td>{{emp_data.email}}</td>
+                            </tr>
+                            <tr>
+                                <td>Adress</td>
+                                <td>{{emp_data.address}}</td>
+                                <td>Desgination</td>
+                                <td>{{emp_data.desgination}}</td>
+                            </tr>
+                            <tr>
+                                <td>Joining_date</td>
+                                <td>{{emp_data.joining_date}}</td>
+                                <td>Department</td>
+                                <td>{{payroll_data.department}}</td>
+                            </tr>
+                            <tr>
+                                <td>Total Salary</td>
+                                <td>{{payroll_data.total_salary}}</td>
+                                <td>Employee Type</td>
+                                <td>{{payroll_data.emp_type}}</td>
+                            </tr>
+                            <tr>
+                                <td>Bank Name</td>
+                                <td>{{payroll_data.bank_name}}</td>
+                                <td>Bank Account </td>
+                                <td>{{payroll_data.bankac}}</td>
+                            </tr>
+                            <tr>
+                                <td>EPF NO.</td>
+                                <td>{{payroll_data.pfno}}</td>
+                                <td>EPF Amount </td>
+                                <td>{{payroll_data.pf_amount}}</td>
+                            </tr>
+                            <tr>
+                                <td>ESIC Amount</td>
+                                <td>{{payroll_data.esi_amount}}</td>
+                                <td>Basic Salary </td>
+                                <td>{{payroll_data.basic}}</td>
+                            </tr>
+                            <tr>
+                                <td>DA</td>
+                                <td>{{payroll_data.DA}}</td>
+                                <td>HRA </td>
+                                <td>{{payroll_data.HRA}}</td>
+                            </tr>
+                            <tr>
+                                <td>Other Income</td>
+                                <td>{{payroll_data.other}}</td>
+                                <td>Medical </td>
+                                <td>{{payroll_data.medical}}</td>
+                            </tr>
+                            <tr>
+                                <td>Advance Taken</td>
+                                <td>{{payroll_data.advance}}</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    {% endif %}
+
+                    {% if atten_op %}
+                        <div class="calander">
+                            <div class="cal-row" style="justify-content: space-between;">
+                                <b><a href="{% url 'backward_calander' id %}">Prev</a></b>
+                                <b>{{year}} {{month}}</b>
+                                <b><a href="{% url 'forward_calander' id %}">Next</a></b>
+                            </div>
+                            <div class="cal-row">
+                                <span>Sun</span>
+                                <span>Mon</span>
+                                <span>Tue</span>
+                                <span>Wed</span>
+                                <span>Thu</span>
+                                <span>Fri</span>
+                                <span>Sat</span>
+                            </div>
+                            <div class="cal-row-day">
+                                {% for day,color in atten_op %}
+                                <span class={{color}}>{{day}}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="notations">
+                                <div>
+                                    <span class="green"></span>
+                                    <p>Present</p>
+                                </div>
+                                <div>
+                                    <span class="red"></span>
+                                    <p>Absent</p>
+                                </div>
+                                <div>
+                                    <span class="orange"></span>
+                                    <p>Leave</p>
+                                </div>
+                                <div>
+                                    <span class="grey"></span>
+                                    <p>Half</p>
+                                </div>
+                                <div>
+                                    <span class="blue"></span>
+                                    <p>W/o</p>
+                                </div>
+                                <div>
+                                    <span class="blue"></span>
+                                    <p>Holiday</p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {% if profileImg %}
+                        <form action="{% url 'upload_profile' %}" method="post" enctype="multipart/form-data" class="profileForm">
+                            {% csrf_token %}
+                            <input type="file" name="profile_img">
+                            <input type="submit" value="Upload">
+                        </form>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                {% if task_obj %}
+                <div class="profile_div">
+                    <h4>Task Details</h4>
+                    <table class="profile_table" style="margin-top: 30px;">
+                        <tr>
+                            <th>Assigned Date</th>
+                            <td>{{task_obj.date}}</td>
+                        </tr>
+                        <tr>
+                            <th>Assigned By</th>
+                            <td>{{task_obj.assignBy}}</td>
+                        </tr>
+                        <tr>
+                            <th>Deadline</th>
+                            <td>{{task_obj.deadline}}</td>
+                        </tr>
+                        <tr>
+                            <th>Task Name</th>
+                            <td>{{task_obj.task_name}}</td>
+                        </tr>
+                        <tr>
+                            <th>Requirements</th>
+                            <td>{{task_obj.reuirements}}</td>
+                        </tr>
+                        <tr>
+                            <th>Category</th>
+                            <td>{{task_obj.catagory}}</td>
+                        </tr>
+                        <tr>
+                            <th>Document link</th>
+                            <td>{{task_obj.document_link}}</td>
+                        </tr>
+                        <tr>
+                            <th>Solution link</th>
+                            <td>{{task_obj.solution_link}}</td>
+                        </tr>
+                        <tr>
+                            <th>Credentials</th>
+                            <td>{{task_obj.credentials}}</td>
+                        </tr>
+                        <tr>
+                            <th>Descriptions</th>
+                            <td>{{task_obj.descriptions}}</td>
+                        </tr>
+                    </table>
+                </div>
+                {% endif %}
+                    </div>
+                {% endif %}
+        </div>
+
+    </div>
+    <script src="{% static 'js/admin.js' %}"></script>
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+</body>
+</html>

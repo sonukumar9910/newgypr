@@ -1,0 +1,425 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'css/adminPanenl.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="{% static 'css/revisedAdmin.css' %}">
+    <title>Admin-GYPR</title>
+</head>
+<body>
+    <div class="adminhero">
+        <div class="taskmenu">
+            <br><span class="adminText">Admin</span>
+            <br><br><br><br>
+             <a href="/app/attendence_fill/" id="btn10" onclick="selected(this)"> <img width="27" src="{% static 'images/attendance.png' %}" alt=""> Attendance</a>
+             <a href="/app/leave_request/" id="btn9" onclick="selected(this)"><img width="25px" src="{% static 'images/leave.png' %}" alt="">&nbsp;Leave Requests</a>
+             <!-- <a href="/app/assets">&#8594;&nbsp;Assets</a> -->
+             <a href="/app/assets/" id="btn8" onclick="selected(this)"><img width="25px" src="{% static 'images/laptop-screen.png' %}" alt="">&nbsp;Assets </a>
+ 
+             <!-- <a href="/app/slip_page">&#8594;&nbsp;Generate Salary Slip</a> -->
+ 
+             <a href="/app/slip_page/" id="btn7" onclick="selected(this)"><img width="25px" src="{% static 'images/wallet.png' %}" alt="">&nbsp;Generate Salary Slip</a>
+ 
+             <!-- <a href="/app/all_task_data">&#8594;&nbsp;Employees Task</a> -->
+ 
+             <a href="/app/all_task_data/" id="btn6" onclick="selected(this)"><img width="25px" src="{% static 'images/to-do-list.png' %}" alt="">&nbsp;Employees Task</a>
+             <!-- <a href="/app/expense">&#8594;&nbsp;Expenses</a> -->
+             <a href="/app/expense/" id="btn5" onclick="selected(this)"><img width="25px" src="{% static 'images/poor.png' %}" alt="">&nbsp;Expenses</a>
+             <!-- <a href="/app/complaint_box">&#8594;&nbsp;Complents</a> -->
+             <a href="/app/complaint_box/" id="btn4" onclick="selected(this)"><img width="25px" src="{% static 'images/businessman.png' %}" alt="">&nbsp;Complaints</a>
+             <!-- <a href="/app/create_employee" >&#8594;&nbsp;Register Employees</a> -->
+             <a href="/app/create_employee/" id="btn3" onclick="selected(this)"><img width="20px" src="{% static 'images/registration.png' %}" alt="">&nbsp;Register Employees</a>
+             <a href="/app/get_employee/" id="btn1" onclick="selected(this)"><img width="23px" src="{% static 'images/report.png' %}" alt="">&nbsp;Employees List</a>
+             <a href="{% url 'get_ex_employe' %}" id="btn11" onclick="selected(this)"><img width="23px" src="{% static 'images/report.png' %}" alt="">&nbsp;Ex Employees</a>
+
+        </div>
+        <div class="adminnavbar1">
+            <span>GET YOUR PROJECT READY PRIVATE LIMITED</span>
+            <div class="rightnav1">
+                <span class="profileImg1">
+                    <img src="{% static 'images/profile.jpg' %}" alt="profile">
+                </span>
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    {% if username %}
+                    {{username}}
+                    {% else %}
+                    Admin
+                    {% endif %}
+                    </button>
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                      <a class="dropdown-item" href="{% url 'passchange' %}">Change My Password</a>
+                      <a class="dropdown-item" href="{% url 'empPasswordChange' %}">Change Employee Password</a>
+                      <a class="dropdown-item" href="{% url 'downloadsheet' %}">Download Monthly Sheet</a>
+                      <a class="dropdown-item" href="/app/logout/">Logout</a>
+                      <!-- <a class="dropdown-item" href="#">Something else here</a> -->
+                    </div>
+                  </div>
+            </div>
+        </div>
+        {% if combined_data %}
+        <div class="attendence">
+            <form action="{% url 'find_attendence' %}" method="get">
+                <input  class="btn btn-info" type="submit" value="Find On Date">&emsp;
+                <input type="date" required name="onedate" >
+            </form>
+        </div>
+        <div class="attendence" style="overflow-y: auto;height: 600px; top:26%">
+            <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Username</th>
+                    <th scope="col">Fname</th>
+                    <th scope="col">Mobile</th>
+                    <th scope="col">Desgination</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Leave Type</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                    {% for emp,form in combined_data %}
+                    <tr>
+                        <th scope="row">{{emp.emp_id}}</th>
+                        <td>{{currdate}}</td>
+                        <td>{{emp.user}}</td>
+                        <td>{{emp.first_name}}</td>
+                        <td>{{emp.mobile}}</td>
+                        <td>{{emp.desgination}}</td>
+                        <form action="/app/attendence_fill/" method="post">
+                            {% csrf_token %}
+                            <td>{{form.status}}</td>
+                            <td>{{form.leave_type}}</td>
+                            <input type="hidden" name="user" value="{{emp.emp_id}}">
+                            <input type="hidden" name="currdate" value="{{currdate}}">
+                            <td><input class="btn btn-warning" type="submit" value="Update"></td>
+                        </form>
+                        
+                    </tr>
+                    {% endfor %}
+                </tbody>
+              </table>
+        </div>
+        {% endif %}
+        {% if leave_all_d %}
+            <div class="attendence">
+                <table class="table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Username</th>
+                        <th scope="col">Request Date</th>
+                        <th scope="col">Days</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Delete</th>
+                        <th scope="col">Detail</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                        {% for emp in leave_all_d %}
+                        <tr>
+                            <th scope="row">{{emp.user}}</th>
+                            <td>{{emp.request_date}}</td>
+                            <td>{{emp.ndays}}</td>
+                            <td>{{emp.status}}</td>
+                            <td><a style="margin-left: 18px;color:red;" href="/app/create_leave/?delete={{emp.id}}"><i class="bi bi-trash"></i></a></td>
+                            <td><a href="{% url 'leave_track' emp.id %}"><i style="margin-left: 15px;" class="bi bi-chevron-right"></i></a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                  </table>
+            </div>
+        {% endif %}
+
+        {% if comb_comlaint %}
+        <div class="complaint_sec" >
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th scope="col">Employee</th>
+                        <th scope="col">Complaint Date</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Delete</th>
+                        <th scope="col">Detail</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for record in comb_comlaint %}
+                        <tr>
+                            <th scope="row">{{record.user}}</th>
+                            <td>{{record.date}}</td>
+                            <td>{{record.status}}</td>
+                            <td><a style="margin-left: 18px;color:red;" href="/app/complaint_box/?delete={{record.id}}"><i class="bi bi-trash"></i></a></td>
+                            <td><a href="{% url 'complaint_details'  record.id %}"><i style="margin-left: 15px;" class="bi bi-chevron-right"></i></a></td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>   
+        </div>
+        {% endif %}
+
+        <!-- complaint form -->
+        {% if comp_form %}
+
+            <div class="task_form">
+                <form action="/app/complaint_box/" method="post" novalidate>
+                    {% csrf_token %}
+                    <table>
+                        <span><h4 style="color: navy;">Complaint</h4></span>
+                        {% for messeg in messages %}
+                        <div class="alert alert-success" role="alert">
+                            {{messeg}}
+                        </div>
+                        {% endfor %}
+                        <tr>
+                            <th>Name</th>
+                            <td>{{comp_data.user}}</td>
+                        </tr>
+                        <tr>
+                            <th>Complaint Date</th>
+                            <td>{{comp_data.date}}</td>
+                        </tr>
+                        <tr>
+                            <th><p>Description</p></th>
+                            <td id="description"><p>{{comp_data.description}}</p></td>
+                        </tr>
+                        <tr>
+                            <th>Status</th>
+                            <td>{{comp_form.status}}</td>
+                        </tr>
+                        <tr>
+                            <th>Feedback</th>
+                            <td>{{comp_form.feedback}}</td>
+                        </tr>
+                        <tr>
+                            <input type="hidden" name="user_id" value="{{comp_data.id}}">
+                            <td colspan="2"><input type="submit" class="btn btn-info" value="Update"></td>
+                        </tr>
+                    </table>
+                </form>
+            </div>
+        {% endif %}
+
+        <!-- display all employee task to admin -->
+        {% if all_emp_tasks %}
+        <div style="position: absolute;left:250px;top:150px;display: flex;">
+            <form action="{% url 'task_filter' %}" method="get">
+                <input type="date" name="deadline" required/>
+                <input type="submit" value="By Deadline" style="margin-top: 10px;" class="btn btn-secondary"/>
+            </form>
+            <form action="{% url 'task_filter' %}" method="get">
+                
+                <input type="text" name="assignto" required/>
+                <input type="submit" value="By AssignTo" style="margin-top: 10px;" class="btn btn-secondary"/>
+            </form>
+            <form action="{% url 'task_filter' %}" method="get" >
+                
+                <input type="text" name="assignBy" required/>
+                <input type="submit" value="By AssignBy" style="margin-top: 10px;" class="btn btn-secondary"/>
+            </form>
+            <form action="{% url 'task_filter' %}" method="get">
+                
+                <input type="text" name="status" required list="cars"/>
+                <datalist id="cars">
+                    <option>Assigned</option>
+                    <option>Working</option>
+                    <option>Done</option>
+                    <option>Issue</option>
+                    <option>Remove</option>
+                </datalist>
+                <input type="submit" value="By Status" style="margin-top: 10px;" class="btn btn-secondary"/>
+                <a href="{% url 'download_task_data' %}">Download</a>
+            </form>
+         </div><br/>
+        <div class="attendence" style="overflow-y: auto;height: 600px; top:230px">
+        <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Assign Date</th>
+                <th scope="col">DeadLine</th>
+                <th scope="col">AssignBy</th>
+                <th scope="col">AssignTo</th>
+                <th scope="col">Task</th>
+                <th scope="col">Status</th>
+                <th scope="col">Delete</th>
+                <!-- <th scope="col">Details</th> -->
+              </tr>
+            </thead>
+            <tbody>
+                {% for task in all_emp_tasks %}
+                <tr>
+                    <th scope="row">{{task.date}}</th>
+                    <th scope="row">{{task.deadline}}</th>
+                    <th scope="row">{{task.assignBy}}</th>
+                    <th scope="row">{{task.assignTo}}</th>
+                    <th scope="row">{{task.task_name}}</th>
+                    <th scope="row">{{task.status}}</th>
+                    <th scope="row"><a href="/app/all_task_data/?id={{task.id}}"><button type="button" class="btn btn-danger">Delete</button></a></th>
+                    <!-- <th scope="row"><a href="/app/task_details/?task_id={{task.id}}"><button type="button" class="btn btn-info">Edit</button></a></th> -->
+                </tr>
+                {% endfor %}
+              
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+
+        {% if exp %}
+        <div class="attendence">
+            <a href="/app/expense_form/"><button type="button" class="btn btn-primary">Add</button></a>
+            &emsp;&emsp;<span><b>Total : {{total}}</b></span>
+            &emsp;&emsp;
+            <form action="/app/expense/" method="get" class="filterform">
+                <input class="btn btn-warning" type="submit" value="Search">&emsp;
+                From : <input type="date" name="from" id="" required>
+                To : <input type="date" name="to" id="">
+            </form>&emsp;&emsp;
+            <form action="/app/expense/" method="get" class="filterform">
+                <input class="btn btn-warning" type="submit" value="SearchByParty">&emsp;
+                <input type="text" name="paidto" id="" placeholder="PartName" required>
+            </form>
+            <table class="table" style="margin-top: 20px;">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">amount</th>
+                    <th scope="col">paidBy</th>
+                    <th scope="col">paidTo</th>
+                    <th scope="col">status</th>
+                    <th scope="col">transaction</th>
+                  </tr>
+                </thead>
+                <tbody>
+                    {% for exp in all_expense %}
+                    <tr>
+                        <th scope="row">{{exp.id}}</th>
+                        <th scope="row">{{exp.date}}</th>
+                        <th scope="row">{{exp.amount}}</th>
+                        <th scope="row">{{exp.paidBy}}</th>
+                        <th scope="row">{{exp.paidTo}}</th>
+                        <th scope="row">{{exp.status}}</th>
+                        <th scope="row">{{exp.transaction}}</th>
+                    </tr>
+                    {% endfor %}
+                  
+                </tbody>
+              </table>
+        </div>
+        {% endif %}
+
+        <!-- expense form -->
+        {% if exp_form %}
+        <div class="usercreate">
+            <!-- printing form errors -->
+            {% if form.errors %}
+                {{form.errors}}
+            {% endif %}
+            <!-- printing success message -->
+            {% for message in messages %}
+                <span class="servermsg">{{message}}</span>
+            {% endfor %}
+            <form action="/app/expense_form/" method="post" >
+                {% csrf_token %}
+                <table>
+                    <span class="credential">Add Expenses</span>
+                    {% for field in exp_form %}
+                    <tr><td>{{field.label}}</td></tr>
+                    <tr><td>{{field}}</td></tr>
+                    {% endfor %}
+                    <tr><td><input class="btn btn-success" type="submit" value="Add"></td></tr>
+                </table>
+            </form>
+        </div>
+        {% endif %}
+
+        {% if asset %}
+        <div class="attendence" style="overflow-y: auto;height: 500px;" >
+            <a href="/app/assets_form/"><button type="button" class="btn btn-primary">Add</button></a>
+            <table class="table" style="margin-top: 20px;">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">username</th>
+                    <th scope="col">date</th>
+                    <th scope="col">details</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                    {% for asst in all_assets %}
+                    <tr>
+                        <th scope="row">{{asst.id}}</th>
+                        <th scope="row">{{asst.username}}</th>
+                        <th scope="row">{{asst.date}}</th>
+                        <th scope="row">{{asst.details}}</th>
+                        <th scope="row"><a href="/app/assets/?id={{asst.id}}"><button type="button" class="btn btn-danger">Delete</button></a></th>
+                        
+                    </tr>
+                    {% endfor %}
+                  
+                </tbody>
+              </table>
+        </div>
+        {% endif %}
+        <!-- Assts form -->
+        {% if asset_form %}
+        <div class="usercreate">
+            <!-- printing form errors -->
+            {% if form.errors %}
+                {{form.errors}}
+            {% endif %}
+            <!-- printing success message -->
+            {% for message in messages %}
+                <span class="servermsg">{{message}}</span>
+            {% endfor %}
+            <form action="/app/assets_form/" method="post" >
+                {% csrf_token %}
+                <table>
+                    <span class="credential">Add Assets</span>
+                    {% for field in asset_form %}
+                    <tr><td>{{field.label}}</td></tr>
+                    <tr><td>{{field}}</td></tr>
+                    {% endfor %}
+                    <tr><td><input class="btn btn-success" type="submit" value="Add"></td></tr>
+                </table>
+            </form>
+        </div>
+        {% endif %}
+
+        {% if suggest_form %}
+        <div class="usercreate">
+            
+            <!-- printing success message -->
+            {% for message in messages %}
+                <span class="servermsg">{{message}}</span>
+            {% endfor %}
+            <form action="/app/sugeestions/" method="post" >
+                {% csrf_token %}
+                <table>
+                    <span class="credential">Sugeestions</span>
+                    
+                    <tr><td>{{suggest_form.description.label}}</td></tr>
+                    <tr><td>{{suggest_form.description}}</td></tr>
+                    
+                    
+                    <tr><td><input class="btn btn-success" type="submit" value="Submit"></td></tr>
+                </table>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+    <script src="{% static 'js/admin.js' %}"></script>
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+</body>
+</html>
